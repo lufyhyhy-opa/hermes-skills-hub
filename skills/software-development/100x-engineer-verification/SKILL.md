@@ -23,11 +23,11 @@ Adapted from `DeadInternetStudios/100x-engineer-skill` (`v0.1.4`, MIT) for Herme
 2. **Stage 1 — Core:** Build the single riskiest block first. Verify and screenshot it. Pivot at most twice if weak.
 3. **Stage 2 — Build:** Build remaining blocks one by one. Formally verify critical blocks and block seams (`references/formal-verification.md`).
 4. **Stage 3 — Depth:** Add empty/loading/error states, edge cases, and feature switches for extra variants.
-5. **Stage 4 — Polish:** Run visual polish passes (`1` in `lite`, `3` in `standard`) using `scripts/shots-audit.mjs` (`references/visual-shots-audit.md`).
+5. **Stage 4 — Polish:** Run visual polish passes (`1` in `lite`, `3` in `standard`) using `node scripts/shots-audit.mjs` (`references/visual-shots-audit.md`).
 6. **Stage 5 — Must Not Break:** Stress-test the single fatal failure axis (exact integer money math, 15-viewport layout, fail-closed data freshness, or queue liveness).
 7. **Stage 6 — Second-Model Review:** Run adversarial review across Code, UI/UX, and Ship readiness (`references/pipeline-and-modes.md`). Log every finding in `.100x/decisions.tsv` as `accept`, `reject`, or `defer` with evidence.
 8. **Stage 7 — Ship:** Preview deploy only if already configured. Never push to production without explicit user approval.
-9. **Stage 8 — Finish Gate:** Run `scripts/finish-gate.mjs` (plus `hermes-verify-harness`). Exit code MUST be `0` before reporting completion.
+9. **Stage 8 — Finish Gate:** Run `node scripts/finish-gate.mjs` (plus `hermes-verify-harness --receipt "$TMPDIR/trust_pyramid_receipt.json"` so receipts never dirty the repo). Exit code MUST be `0` before reporting completion.
 
 ## Non-Negotiable Rules
 - **Never fabricate evidence:** Every screenshot must have a SHA-256 hash in `.100x/shots/manifest.json`; every formal check must log real `states_explored > 0` and `exit_code = 0` in `.100x/ledger.tsv`.
@@ -37,9 +37,10 @@ Adapted from `DeadInternetStudios/100x-engineer-skill` (`v0.1.4`, MIT) for Herme
 - **Respect the Finish Gate:** If `scripts/finish-gate.mjs` fails (blank PNG, hash mismatch, unresolved review finding, missing ledger proof), fix the underlying defect — never bypass the gate.
 
 ## Bundled Executable Scripts (Node.js >= 22, Zero External Deps for Core Gates)
-- `scripts/property-checker.mjs` — Bounded BFS exhaustive state-space verifier + seam checker + `.100x/ledger.tsv` writer. Run `--self-test` to validate.
-- `scripts/shots-audit.mjs` — Playwright multi-viewport screenshot capture + 6 automated DOM health checks + SHA-256 signed `manifest.json`.
-- `scripts/finish-gate.mjs` — Hard completion gate verifying screenshot hashes, non-blank PNGs, ledger proofs, and resolved review decisions. Run `--self-test` to validate.
+Always invoke scripts via `node` rather than bare executable paths (packagers/syncs may strip `+x` bits):
+- `node scripts/property-checker.mjs` — Bounded BFS exhaustive state-space verifier + seam checker + `.100x/ledger.tsv` writer. Run with `--self-test` to validate.
+- `node scripts/shots-audit.mjs` — Playwright multi-viewport screenshot capture + 6 automated DOM health checks + SHA-256 signed `manifest.json`.
+- `node scripts/finish-gate.mjs` — Hard completion gate verifying screenshot hashes, non-blank PNGs, ledger proofs, and resolved review decisions. Run with `--self-test` to validate.
 
 ## References
 - `references/formal-verification.md` — 6 properties, BFS pattern, seam checklist, ledger schema, must-not-break axes.
