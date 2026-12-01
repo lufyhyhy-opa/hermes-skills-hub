@@ -1218,6 +1218,13 @@
     "description": "Analyze or explore a codebase (remote or local repository) by packing it with the Repomix CLI, then reading and searching the generated output. Use when the user wants a high-level"
   },
   {
+    "name": "100x-engineer-verification",
+    "category": "software-development",
+    "path": "skills/software-development/100x-engineer-verification",
+    "source": "profile:agent-00-orchestrator",
+    "description": "Use when building production apps. Formal BFS & UI gate."
+  },
+  {
     "name": "moneyprinter-vietnamese",
     "category": "software-development",
     "path": "skills/software-development/moneyprinter-vietnamese",

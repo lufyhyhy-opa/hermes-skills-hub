@@ -3,16 +3,16 @@
 Kho lưu trữ tổng hợp toàn bộ **Skills**, **Custom Tools/Scripts**, và danh mục các **GitHub Repositories** đã xây dựng & tích hợp trong hệ thống Hermes (`~/.hermes`).
 
 ## Tổng quan
-- **Tổng số Skills (đã lọc trùng & bỏ 41 skill mặc định):** `196` skills thuộc `18` nhóm
+- **Tổng số Skills (đã lọc trùng & bỏ 41 skill mặc định):** `197` skills thuộc `18` nhóm
 - **Custom Trading Tools:** `tools/ai-trading/` (`crypto_radar.py`, `risk_guard.py`, `trade_journal.py`)
 - **Custom Hermes Scripts:** `scripts/` (`hermes-long-horizon-harness`, `hermes-verify-harness`, `sync-hermes-brain.sh`)
-- **GitHub Repositories đã tích hợp:** `15` repos
+- **GitHub Repositories đã tích hợp:** `16` repos
 - **Bảo mật:** Đã loại bỏ toàn bộ `.env`, API keys, tokens, database và file tạm trước khi đẩy lên.
 
 ## Cấu trúc thư mục
 ```text
 hermes-skills-hub/
-├── skills/              # 196 skills phân theo danh mục
+├── skills/              # 197 skills phân theo danh mục
 ├── tools/ai-trading/    # Custom Python CLI tools cho trading
 ├── scripts/             # Harness & brain sync scripts
 ├── skills-manifest.json # Metadata JSON của toàn bộ skills
@@ -38,6 +38,7 @@ hermes-skills-hub/
 | [teknium1/hermes-pixel-office](https://github.com/teknium1/hermes-pixel-office) | `plugins/pixel-office` | Hermes Pixel Office desktop plugin |
 | [mintisan/GhostTrackWeb](https://github.com/mintisan/GhostTrackWeb) | `ghosttrack-web` | OSINT tracking web interface |
 | [LingyiChen-AI/comfyui-workflow-skill](https://github.com/LingyiChen-AI/comfyui-workflow-skill) | `skills/media/comfyui-workflow-skill` | ComfyUI workflow generation skill |
+| [DeadInternetStudios/100x-engineer-skill](https://github.com/DeadInternetStudios/100x-engineer-skill) | `skills/software-development/100x-engineer-verification` | Formal verification BFS checker, Playwright multi-viewport shots audit & finish gate (v0.1.4, MIT) |
 
 ## 2. Custom Tools & Scripts
 
@@ -297,10 +298,11 @@ hermes-skills-hub/
 | [`repomix`](skills/runtime-wrappers/repomix/SKILL.md) | Use when packing a repo into one AI-friendly file for review or handoff. CLI: npx repomix. Upstream yamadashy/repomix (MIT). |
 | [`repomix-explorer`](skills/runtime-wrappers/repomix-explorer/SKILL.md) | Analyze or explore a codebase (remote or local repository) by packing it with the Repomix CLI, then reading and searching the generated output. Use when the user wants a high-level |
 
-### `software-development` (3)
+### `software-development` (4)
 
 | Skill | Mô tả |
 |---|---|
+| [`100x-engineer-verification`](skills/software-development/100x-engineer-verification/SKILL.md) | Use when building production apps. Formal BFS & UI gate. |
 | [`moneyprinter-vietnamese`](skills/software-development/moneyprinter-vietnamese/SKILL.md) | Use when deploying Vietnamese MoneyPrinterV2 workflows. |
 | [`oss-fork-baseline`](skills/software-development/oss-fork-baseline/SKILL.md) | Use when executing P0 baseline for an approved OSS fork. |
 | [`vibe-coding-course`](skills/software-development/vibe-coding-course/SKILL.md) | Use when applying the saved Vibe Coding course. |
